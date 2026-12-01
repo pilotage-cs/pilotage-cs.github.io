@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pilotage Centre Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Centre Services">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2f2e7a">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #2f2e7a; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100dvh; border: 0; background: #2f2e7a; }
+</style>
+</head>
+<body>
+<iframe id="appli" src="https://script.google.com/macros/s/AKfycbybN-k9KpwcfCpgu6tCvG0aDT0ukjLgTdfJm6sQoBXqTjz9EywdYREaniJKnQy00o5n/exec"
+        title="Pilotage Centre Services"></iframe>
+<script>
+  // Mémoire du code (01/12/2026) : gardée ici car Safari efface celle du cadre Google.
+  // L'appli demande le code au démarrage, le donne après une connexion réussie, le fait oublier sur « Se déconnecter ».
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/([a-z0-9-]+[.-])?script\.googleusercontent\.com$/.test(e.origin) || !e.data || !e.data.pilotageCS) return;
+    var cle = 'pilotage_cs_code', m = e.data;
+    try {
+      if (m.pilotageCS === 'garder' && /^\d{4,8}$/.test(m.valeur)) localStorage.setItem(cle, m.valeur);
+      else if (m.pilotageCS === 'oublier') localStorage.removeItem(cle);
+      else if (m.pilotageCS === 'demande') e.source.postMessage({ pilotageCS: 'code', valeur: localStorage.getItem(cle) || '' }, e.origin);
+    } catch (err) { if (m.pilotageCS === 'demande') e.source.postMessage({ pilotageCS: 'code', valeur: '' }, e.origin); }
+  });
+</script>
+</body>
+</html>
